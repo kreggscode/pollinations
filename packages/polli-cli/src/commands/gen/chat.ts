@@ -108,6 +108,7 @@ export function createChatCommand() {
                         const errText = await res.text().catch(() => "");
                         const hint = paymentHint(res.status, errText);
                         if (hint) {
+                            messages.pop();
                             printError(hint);
                             stopped = true;
                             rl.close();

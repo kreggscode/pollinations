@@ -254,6 +254,25 @@ describe("polli gen chat session lifecycle", () => {
         expect(process.exitCode).toBe(0);
     });
 
+    it("does not autosave a user turn rejected by a payment hint", async () => {
+        prepare(async () =>
+            Response.json(
+                { error: { code: "INSUFFICIENT_BALANCE" } },
+                { status: 402 },
+            ),
+        );
+        const dir = mkdtempSync(join(tmpdir(), "polli-chat-payment-save-"));
+        const path = join(dir, "chat.txt");
+        try {
+            const line = await startSession(["--save", path]);
+            await line("billed turn");
+            expect(process.exitCode).toBe(1);
+            expect(readFileSync(path, "utf-8")).toBe("");
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
     it("keeps the exit code of a fatal API error instead of crashing after close", async () => {
         const fetch = prepare(async () =>
             Response.json(
