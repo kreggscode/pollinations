@@ -67,14 +67,14 @@ jobs:
       mcp_apps: ${{ steps.mcp-apps.outputs.apps || '[]' }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
 
       - name: Detect changed services
         id: filter
         if: github.event_name == 'push'
-        uses: dorny/paths-filter@v4
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
         with:
           # Required for long-lived branches. Without `base`, the action falls
           # back to the repository default branch and diffs
@@ -189,10 +189,10 @@ jobs:
           fi
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
@@ -229,10 +229,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
@@ -271,7 +271,7 @@ jobs:
     steps:
       - &checkout-migrations
         name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -308,7 +308,7 @@ jobs:
 
       - name: Setup Node.js
         if: steps.schema.outputs.migrate == 'true'
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
@@ -347,7 +347,7 @@ jobs:
 
       - name: Save successful migration receipt
         if: steps.schema.outputs.migrate == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: production-d1-${{ steps.attempt.outputs.id }}
           path: ${{ runner.temp }}/production-d1-migration-tree
@@ -383,10 +383,10 @@ jobs:
       - *require-current-migration
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
@@ -400,7 +400,7 @@ jobs:
         run: npm run deploy:production --workspace pollinations-enter
 
       - name: Setup SOPS
-        uses: nhedger/setup-sops@v3
+        uses: nhedger/setup-sops@18e52f363488ed469d2e1855e542a1c651743bba # v3
 
       # Same ordering as deploy-gen below: deploy first so the secret push
       # edits the deployed version. Re-applies secrets/prod.vars.json; a new
@@ -420,8 +420,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v5
-      - uses: nhedger/setup-sops@v3
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: nhedger/setup-sops@18e52f363488ed469d2e1855e542a1c651743bba # v3
 
       # Code agents run a copy of the enter runtime frozen at upload time.
       # Re-upload them so they pick up this deploy. Per-agent failures are
@@ -444,10 +444,10 @@ jobs:
     environment: production
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
       - run: npm ci
@@ -490,11 +490,11 @@ jobs:
       - *require-current-migration
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       # Keep the time between migration and Gen activation short.
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
@@ -504,7 +504,7 @@ jobs:
         run: npm ci
 
       - name: Setup SOPS
-        uses: nhedger/setup-sops@v3
+        uses: nhedger/setup-sops@18e52f363488ed469d2e1855e542a1c651743bba # v3
 
       # Re-apply the reviewed production secrets after every Gen deploy so the
       # deployed worker stays in sync with the encrypted source of truth.
@@ -589,10 +589,10 @@ jobs:
       - *require-current-migration
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
@@ -619,7 +619,7 @@ jobs:
         working-directory: ./media.pollinations.ai
 
       - name: Setup SOPS
-        uses: nhedger/setup-sops@v3
+        uses: nhedger/setup-sops@18e52f363488ed469d2e1855e542a1c651743bba # v3
 
       # Deploy first so the secret push edits the deployed version (see
       # deploy-gen). Re-applies secrets/prod.vars.json; a new or changed value
@@ -653,18 +653,18 @@ jobs:
       group: deploy-${{ matrix.app.deploymentId }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           check-latest: true
 
       - name: Setup SOPS
         if: matrix.app.sops != 'none'
-        uses: nhedger/setup-sops@v3
+        uses: nhedger/setup-sops@18e52f363488ed469d2e1855e542a1c651743bba # v3
 
       - name: Verify Docker
         if: matrix.app.docker
