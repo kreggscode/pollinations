@@ -1351,6 +1351,19 @@ test("quoted attributes with > do not leak into abstract text", () => {
     );
 });
 
+test("unclosed quote-like chars do not swallow abstract text", () => {
+    assert.equal(
+        abstractToText(
+            "<p>Risk was low when x <y in Crohn's disease.</p><p>Second paragraph.</p>",
+        ),
+        "Risk was low when x\n\nSecond paragraph.",
+    );
+    assert.equal(
+        abstractToText('<p title="x>First.</p><p>Second.</p>'),
+        "First.\n\nSecond.",
+    );
+});
+
 test("literal less-than comparisons stay in abstract text", () => {
     // Published abstracts contain comparisons such as "p < 0.05" and
     // "(<30%)"; the previous scanner treated every < as an opening tag and

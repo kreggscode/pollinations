@@ -65,9 +65,14 @@ export function abstractToText(html) {
                 if (char === quote) quote = "";
                 continue;
             }
-            if (char === '"' || char === "'") {
-                quote = char;
-                continue;
+            if ((char === '"' || char === "'") && input[index - 1] === "=") {
+                // Only treat as a quoted attribute when the same quote closes
+                // later; a lone apostrophe (Crohn's) or unclosed quote must
+                // not hide the rest of the abstract.
+                if (input.indexOf(char, index + 1) !== -1) {
+                    quote = char;
+                    continue;
+                }
             }
             if (char === ">") {
                 inTag = false;
