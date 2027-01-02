@@ -776,6 +776,22 @@ test("feed XML keeps inline Atom XHTML content in document order", () => {
     );
 });
 
+test("feed XML preserves entity refs inside Atom XHTML content", () => {
+    const atom = parseFeed(
+        '<feed xmlns="http://www.w3.org/2005/Atom"><title>T</title><entry><title>X</title><summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>It&#8217;s &amp; fine</p></div></summary></entry><entry><title>Y</title><content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Rock &#39;n&#39; roll &amp; more</p></div></content></entry></feed>',
+        "https://example.com/feed",
+        10,
+    );
+    assert.equal(
+        atom.entries[0].summary,
+        "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>It\u2019s & fine</p></div>",
+    );
+    assert.equal(
+        atom.entries[1].summary,
+        "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Rock 'n' roll & more</p></div>",
+    );
+});
+
 test("feed XML keeps inline Atom XHTML in summary, title and content", () => {
     const atom = parseFeed(
         '<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom</title><entry><title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">Title <i>x</i></div></title><summary type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Sum <b>bold</b></p></div></summary><content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>Body</p></div></content></entry></feed>',

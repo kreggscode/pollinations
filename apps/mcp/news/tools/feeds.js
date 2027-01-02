@@ -17,7 +17,10 @@ const firstText = (...values) =>
 // Atom allows it in content, summary and title, optionally prefixed
 // (<atom:summary>); the close tag must carry the same prefix.
 const escapeXmlText = (value) =>
-    value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    value
+        .replace(/&(?!(?:#\d+|#x[\da-fA-F]+|[A-Za-z][\w.-]*);)/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 const escapeInlineXhtml = (xml) =>
     xml.replace(
         /(<((?:[A-Za-z_][\w.-]*:)?(?:content|summary|title))\b[^>]*\btype\s*=\s*["']xhtml["'][^>]*?(?<!\/)>)([\s\S]*?)(<\/\2>)/gi,
